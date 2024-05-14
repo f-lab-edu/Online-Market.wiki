@@ -69,3 +69,71 @@
     - 이슈 트래킹이 필요한 경우, 선택적으로 작성한다.
     - ‘유형: #이슈 번호’ 형식으로 작성한다.
     - 여러 개의 이슈 번호는 쉼표(,)로 구분한다.
+
+# 브랜치 관리 전략(github flow)
+
+<p><strong>특징</strong></p>
+<ul>
+<li><strong><code>main</code></strong> 브랜치를 중심으로 운영하며, 별도의 작업용 브랜치를 구분하지 않아 구조가 매우 단순하다.</li>
+<li>프로젝트의 규모가 작고, 배포가 자주 일어나는 환경에 적합하다. 새로운 변경 사항을 빠르게 <strong><code>main</code></strong> 브랜치에 병합하여 배포할 수 있다.</li>
+</ul>
+<p><strong>github flow를 선택한 이유</strong></p>
+<ul>
+<li>프로젝트의 주요 목표가 기능 구현이기 때문에 짧은 주기로 빠르게 피드백 받는 것이 중요하다.</li>
+<li>소규모 프로젝트이기 때문에 브랜치 관리 비용이 적게 드는 것이 유리하다.</li>
+</ul>
+<h3><strong>브랜치 이름 규칙</strong></h3>
+
+브랜치 유형 | 설명 | 형식 | 예시
+-- | -- | -- | --
+Feature | 새로운 기능 추가 | feature/{이슈번호}/{작업명} | feature/123/sign-up
+Refactor | 코드 리팩토링 | refactor/{이슈번호}/{작업명} | refactor/123/optimize-query
+Bugfix | 버그 수정 | bugfix/{이슈번호}/{버그내용} | bugfix/123/fix-login-error
+Improvement | 기능 개선 | improvement/{이슈번호}/{개선내용} | improvement/123/update-ui
+Hotfix | 긴급 수정 | hotfix/{이슈번호}/{긴급수정내용} | hotfix/123/security-patch
+
+
+<h3><strong> 작업 흐름</strong></h3>
+<ul>
+<li>브랜치 생성
+<ul>
+<li>main 으로부터 새로운 브랜치를 생성한다.</li>
+<li>브랜치 이름은 이슈 번호를 사용한다.</li>
+<li><strong>브랜치 이름을 통해 의도를 명확하게</strong> 드러낸다.</li>
+</ul>
+</li>
+<li>작업 수행
+<ul>
+<li>기능 개발, 버그 수정 등 작업을 수행한다.</li>
+<li>commit 메시지는 convention을 준수해야 한다.</li>
+<li>작은 단위로 작업하고, 의미 있는 커밋 메시지를 작성한다.</li>
+</ul>
+</li>
+<li><strong>브랜치 푸시</strong>
+<ul>
+<li>작업이 완료되면 원격 저장소에 브랜치를 푸시한다.</li>
+</ul>
+</li>
+<li>Pull Request 생성
+<ul>
+<li>작업이 완료되었다면 PR을 생성한다.</li>
+<li>프로젝트 convention을 준수해야 한다.</li>
+</ul>
+</li>
+<li>리뷰와 논의
+<ul>
+<li>프로젝트 컨벤션을 준수하고 있는지, 개선해야 할 부분이 있는지 등을 논의한다.</li>
+</ul>
+</li>
+<li>Pull Request 병합
+<ul>
+<li>병합하기 전 해결해야 하는 충돌이 있는지 확인한다.</li>
+</ul>
+</li>
+<li>브랜치 삭제
+<ul>
+<li>병합이 완료되었다면, 해당 브랜치를 사용하지 않도록 삭제한다.</li>
+</ul>
+</li>
+</ul>
+<!-- notionvc: e57e3de4-ea67-47ee-9b4c-0faa57c8d22d -->
